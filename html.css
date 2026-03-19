@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Без сили тертя немає життя</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;family=Comic+Neue:wght@700&amp;display=swap');
+
+        :root {
+            --main-color: #0a4d8c;
+            --accent: #ff9900;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e6f0fa, #a8d4ff);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--main-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-top: 30px solid var(--main-color);
+        }
+
+        h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+
+        .author {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            font-weight: 700;
+        }
+
+        .nav {
+            background: #0a4d8c;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        section {
+            padding: 40px 30px;
+        }
+
+        h2 {
+            color: var(--main-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            border-left: 8px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .intro-text {
+            font-size: 1.25rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f0f8ff;
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid var(--accent);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            transition: transform 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: var(--main-color);
+            margin-bottom: 10px;
+        }
+
+        .example {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .without {
+            background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+            border: 4px solid #c00;
+        }
+
+        .with {
+            background: linear-gradient(135deg, #e6ffe6, #ccffcc);
+            border: 4px solid #006400;
+        }
+
+        .comparison {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .comparison > div {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            padding: 12px 0;
+            font-size: 1.15rem;
+            position: relative;
+            padding-left: 35px;
+        }
+
+        ul li:before {
+            content: '🔸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .conclusion {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--main-color);
+            background: #fffacd;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 20px;
+            box-shadow: 0 10px 25px rgba(255,153,0,0.3);
+        }
+
+        footer {
+            background: var(--main-color);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 1.1rem;
+        }
+
+        .animation {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .ice {
+            width: 300px;
+            height: 180px;
+            background: linear-gradient(#a1d6ff, #4da6ff);
+            margin: 0 auto;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .ice::before {
+            content: '🧊';
+            font-size: 120px;
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: slip 3s infinite alternate;
+        }
+
+        @keyframes slip {
+            0% { transform: translateX(-50%) rotate(-10deg); }
+            100% { transform: translateX(-50%) rotate(10deg); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <h1>БЕЗ СИЛИ ТЕРТЯ<br>НЕМАЄ ЖИТТЯ</h1>
+            <p class="author">Проект з фізики<br>Даньшин Артур, 7 клас</p>
+        </header>
+
+        <!-- Навігація -->
+        <div class="nav">
+            <a href="#vstup">Вступ</a>
+            <a href="#shcho">Що таке тертя?</a>
+            <a href="#bez">Без тертя</a>
+            <a href="#z">З тертям</a>
+            <a href="#visnovok">Висновок</a>
+        </div>
+
+        <!-- Вступ -->
+        <section id="vstup">
+            <div class="intro-text">
+                <p>Сила тертя — це невидима сила, яка виникає між поверхнями тіл і завжди діє проти руху. Без неї ми не могли б ходити, писати, їздити на машинах чи навіть тримати ложку в руках. Наш світ перетворився б на величезний ковзкий каток!</p>
+            </div>
+        </section>
+
+        <!-- Що таке сила тертя -->
+        <section id="shcho">
+            <h2>Що таке сила тертя?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://picsum.photos/id/1015/600/300" alt="Тертя">
+                    <div class="card-content">
+                        <h3>Визначення</h3>
+                        <p>Сила тертя виникає, коли два тіла доторкаються одне до одного. Вона буває сухого, рідинного та газового тертя.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/201/600/300" alt="Формула">
+                    <div class="card-content">
+                        <h3>Напрямок дії</h3>
+                        <p>Сила тертя завжди спрямована протилежно до руху або спроби руху. Чим грубіша поверхня — тим сильніше тертя.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Без тертя -->
+        <section id="bez" class="example without">
+            <h2>Уявіть світ БЕЗ сили тертя...</h2>
+            <div class="comparison">
+                <div>
+                    <h3 style="color:#c00;">Що сталося б?</h3>
+                    <ul>
+                        <li>Ноги ковзали б по підлозі — ми не могли б ходити!</li>
+                        <li>Автомобілі не могли б гальмувати чи навіть рушати з місця.</li>
+                        <li>Ручка ковзала б по папері — ми не змогли б писати.</li>
+                        <li>Стільці й столи ковзали б — усе падало б!</li>
+                        <li>Навіть серце не могло б нормально працювати (тертя крові об стінки судин).</li>
+                    </ul>
+                </div>
+                <div class="animation">
+                    <div class="ice">
+                        <p style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:white;font-weight:bold;">Ковзаємо вічно! 🛼</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- З тертям -->
+        <section id="z" class="example with">
+            <h2>Як сила тертя рятує наше життя</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://picsum.photos/id/1016/600/300" alt="Ходьба">
+                    <div class="card-content">
+                        <h3>Ходьба</h3>
+                        <p>Тертя між підошвою взуття і землею дозволяє нам рухатися вперед.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/160/600/300" alt="Авто">
+                    <div class="card-content">
+                        <h3>Автомобілі</h3>
+                        <p>Тертя шин з дорогою дає можливість розганятися і гальмувати.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/201/600/300" alt="Писання">
+                    <div class="card-content">
+                        <h3>Писання</h3>
+                        <p>Тертя між ручкою і папером дозволяє залишати сліди.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://picsum.photos/id/251/600/300" alt="Спорт">
+                    <div class="card-content">
+                        <h3>Спорт і природа</h3>
+                        <p>Гірські лижі, гальма велосипедів, навіть ходьба по снігу — усе залежить від тертя.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Висновок -->
+        <section id="visnovok">
+            <div class="conclusion">
+                <p>Отже, без сили тертя наше життя було б неможливим! <br>
+                Сила тертя — це маленька, але дуже важлива сила, без якої світ перетворився б на ковзанку.</p>
+                <p style="margin-top:20px;font-size:1.8rem;">Дякую за увагу! ⚡</p>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer>
+            Проект виконано Даньшиним Артуром, 7 клас<br>
+            2026 рік • Шкільний проект з фізики
+        </footer>
+    </div>
+</body>
+</html>
